@@ -4,10 +4,15 @@
     android:height="192dp"
     android:viewportWidth="192"
     android:viewportHeight="192">
-    <path
-        android:pathData="M96,7 A89,89 0,0 1,185 96"
-        android:strokeColor="#F4F4F2"
-        android:strokeWidth="8"
-        android:strokeLineCap="butt"
-        android:fillColor="@android:color/transparent" />
+    <group
+        android:name="arc_rotation"
+        android:pivotX="96"
+        android:pivotY="96">
+        <path
+            android:pathData="M96,7 A89,89 0,0 1,185 96"
+            android:strokeColor="#F4F4F2"
+            android:strokeWidth="8"
+            android:strokeLineCap="butt"
+            android:fillColor="@android:color/transparent" />
+    </group>
 </vector>
