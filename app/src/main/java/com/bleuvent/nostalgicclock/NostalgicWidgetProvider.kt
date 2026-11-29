@@ -42,15 +42,15 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
         }
 
         private fun weatherIcon(code: Int, isDay: Boolean): Int = when {
-            code == 0 && isDay -> R.drawable.tsf_weather_1
-            code == 0 && !isDay -> R.drawable.tsf_weather_33
-            code in 1..2 && isDay -> R.drawable.tsf_weather_2
-            code in 1..2 && !isDay -> R.drawable.tsf_weather_34
-            code == 3 || code == 45 || code == 48 -> if (isDay) R.drawable.tsf_weather_7 else R.drawable.tsf_weather_34
-            code in 51..67 || code in 80..82 -> if (isDay) R.drawable.tsf_weather_12 else R.drawable.tsf_weather_39
-            code in 71..77 || code in 85..86 -> if (isDay) R.drawable.tsf_weather_19 else R.drawable.tsf_weather_43
-            code in 95..99 -> if (isDay) R.drawable.tsf_weather_15 else R.drawable.tsf_weather_41
-            else -> if (isDay) R.drawable.tsf_weather_7 else R.drawable.tsf_weather_34
+            code == 0 && isDay -> R.drawable.widget_weather_sun
+            code == 0 && !isDay -> R.drawable.widget_weather_moon
+            code in 1..2 && isDay -> R.drawable.widget_weather_sun
+            code in 1..2 && !isDay -> R.drawable.widget_weather_moon
+            code == 3 || code == 45 || code == 48 -> if (isDay) R.drawable.widget_weather_cloud else R.drawable.widget_weather_moon
+            code in 51..67 || code in 80..82 -> if (isDay) R.drawable.widget_weather_sun2 else R.drawable.widget_weather_rain
+            code in 71..77 || code in 85..86 -> if (isDay) R.drawable.widget_weather_sun9 else R.drawable.widget_weather_snow
+            code in 95..99 -> if (isDay) R.drawable.widget_weather_sun5 else R.drawable.widget_weather_storm
+            else -> if (isDay) R.drawable.widget_weather_cloud else R.drawable.widget_weather_moon
         }
 
         private fun updateWidgets(context: Context, manager: AppWidgetManager, ids: IntArray) {
