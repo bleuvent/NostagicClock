@@ -141,9 +141,15 @@ class MainActivity : Activity() {
 
     private fun weatherSummary(weather: CurrentWeather): String {
         val condition = WeatherService.description(weather.weatherCode, weather.isDay)
-        return "${weather.temperature.toInt()}°  •  $condition\n" +
+        val skySymbol = if (weather.isDay) "☀" else "☾"
+        val moon = MoonPhase.current()
+        val sunrise = weather.sunrise.substringAfter('T', weather.sunrise).take(5)
+        val sunset = weather.sunset.substringAfter('T', weather.sunset).take(5)
+        return "$skySymbol  ${weather.temperature.toInt()}°  •  $condition\n" +
             "Sensación ${weather.feelsLike.toInt()}°   |   Humedad ${weather.humidity}%\n" +
-            "Viento ${weather.windSpeed.toInt()} km/h"
+            "Viento ${weather.windSpeed.toInt()} km/h\n" +
+            "Amanecer $sunrise   •   Atardecer $sunset\n" +
+            "☾ ${moon.name}  •  ${moon.illuminationPercent}% iluminada"
     }
 
     override fun onDestroy() {
