@@ -153,6 +153,8 @@ class MainActivity : Activity() {
                         .putString("cached_summary", weatherSummary(weather))
                         .putString("cached_at", System.currentTimeMillis().toString())
                         .putString("widget_temperature", weather.temperature.toInt().toString())
+                        .putString("widget_min_temperature", weather.minTemperature.toInt().toString())
+                        .putString("widget_max_temperature", weather.maxTemperature.toInt().toString())
                         .putString("widget_condition", WeatherService.description(weather.weatherCode, weather.isDay))
                         .putString("widget_symbol", weatherSymbol(weather.weatherCode, weather.isDay))
                         .putInt("widget_weather_code", weather.weatherCode)
