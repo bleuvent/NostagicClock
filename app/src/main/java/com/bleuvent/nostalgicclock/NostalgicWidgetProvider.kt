@@ -27,6 +27,9 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
             code == 0 && isDay -> R.drawable.widget_weather_sun
             code == 0 && !isDay -> R.drawable.widget_weather_moon
             code in 1..2 && isDay -> R.drawable.widget_weather_sun
+            code in 51..67 || code in 80..82 -> R.drawable.widget_weather_rain
+            code in 71..77 || code in 85..86 -> R.drawable.widget_weather_snow
+            code in 95..99 -> R.drawable.widget_weather_storm
             else -> R.drawable.widget_weather_cloud
         }
 
