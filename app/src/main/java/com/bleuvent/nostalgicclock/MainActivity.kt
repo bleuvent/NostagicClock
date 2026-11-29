@@ -144,6 +144,8 @@ class MainActivity : Activity() {
                         .putString("widget_temperature", weather.temperature.toInt().toString())
                         .putString("widget_condition", WeatherService.description(weather.weatherCode, weather.isDay))
                         .putString("widget_symbol", weatherSymbol(weather.weatherCode, weather.isDay))
+                        .putInt("widget_weather_code", weather.weatherCode)
+                        .putBoolean("widget_is_day", weather.isDay)
                         .apply()
                     NostalgicWidgetProvider.refresh(this@MainActivity)
                 }
