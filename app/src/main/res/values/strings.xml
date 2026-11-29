@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Nostalgic Clock</string>
+    <string name="widget_name">Nostalgic Clock</string>
+    <string name="widget_description">Reloj clásico inspirado en TSF Launcher 3D</string>
+</resources>
