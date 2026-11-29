@@ -8,6 +8,8 @@ import java.net.URL
 data class CityResult(val name: String, val country: String, val latitude: Double, val longitude: Double, val timezone: String)
 data class CurrentWeather(
     val temperature: Double,
+    val minTemperature: Double,
+    val maxTemperature: Double,
     val feelsLike: Double,
     val humidity: Int,
     val windSpeed: Double,
@@ -54,14 +56,20 @@ object WeatherService {
         val json = getJson(
             "https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}" +
                 "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m" +
-                "&daily=sunrise,sunset&forecast_days=1&timezone=auto"
+                "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=1&timezone=auto"
         )
         val current = json.getJSONObject("current")
         val daily = json.optJSONObject("daily")
         val sunrise = daily?.optJSONArray("sunrise")?.optString(0).orEmpty()
         val sunset = daily?.optJSONArray("sunset")?.optString(0).orEmpty()
+        val min = daily?.optJSONArray("temperature_2m_min")?.optDouble(0, current.optDouble("temperature_2m"))
+            ?: current.optDouble("temperature_2m")
+        val max = daily?.optJSONArray("temperature_2m_max")?.optDouble(0, current.optDouble("temperature_2m"))
+            ?: current.optDouble("temperature_2m")
         return CurrentWeather(
             temperature = current.optDouble("temperature_2m"),
+            minTemperature = min,
+            maxTemperature = max,
             feelsLike = current.optDouble("apparent_temperature"),
             humidity = current.optInt("relative_humidity_2m"),
             windSpeed = current.optDouble("wind_speed_10m"),
