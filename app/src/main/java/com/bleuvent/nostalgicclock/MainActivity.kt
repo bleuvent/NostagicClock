@@ -143,7 +143,7 @@ class MainActivity : Activity() {
                         .putString("cached_at", System.currentTimeMillis().toString())
                         .putString("widget_temperature", weather.temperature.toInt().toString())
                         .putString("widget_condition", WeatherService.description(weather.weatherCode, weather.isDay))
-                        .putString("widget_symbol", if (weather.isDay) "☀" else "☾")
+                        .putString("widget_symbol", weatherSymbol(weather.weatherCode, weather.isDay))
                         .apply()
                     sendBroadcast(Intent(NostalgicWidgetProvider.ACTION_WEATHER_UPDATED))
                 }
@@ -157,6 +157,16 @@ class MainActivity : Activity() {
                 }
             }
         }
+    }
+
+    private fun weatherSymbol(code: Int, isDay: Boolean): String = when (code) {
+        0 -> if (isDay) "☀" else "☾"
+        1, 2 -> if (isDay) "🌤" else "☁"
+        3, 45, 48 -> "☁"
+        in 51..67, in 80..82 -> "🌧"
+        in 71..77, in 85..86 -> "❄"
+        in 95..99 -> "⚡"
+        else -> if (isDay) "☀" else "☾"
     }
 
     private fun weatherSummary(weather: CurrentWeather): String {
