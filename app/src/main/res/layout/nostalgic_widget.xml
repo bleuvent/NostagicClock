@@ -35,7 +35,7 @@
             android:textColor="#B8A991"
             android:textSize="11sp"
             android:letterSpacing="0.08"
-            android:timeZone=""/>
+            />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
