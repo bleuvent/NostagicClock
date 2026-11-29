@@ -17,12 +17,7 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
             prefs.edit().putBoolean("widget_tilted", tilted).apply()
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, NostalgicWidgetProvider::class.java))
-            ids.forEach { id ->
-                val views = RemoteViews(context.packageName, R.layout.nostalgic_widget)
-                views.setFloat(R.id.widget_root, "setRotationY", if (tilted) 9f else 0f)
-                views.setFloat(R.id.widget_root, "setRotationX", if (tilted) -3f else 0f)
-                manager.updateAppWidget(id, views)
-            }
+            if (ids.isNotEmpty()) updateWidgets(context, manager, ids)
         }
     }
 
@@ -33,23 +28,22 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
     companion object {
         const val ACTION_WEATHER_UPDATED = "com.bleuvent.nostalgicclock.WEATHER_UPDATED"
         const val ACTION_TILT = "com.bleuvent.nostalgicclock.TILT_WIDGET"
+        const val EXTRA_SELECT_LOCATION = "com.bleuvent.nostalgicclock.SELECT_LOCATION"
 
         fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
-            val component = ComponentName(context, NostalgicWidgetProvider::class.java)
-            val ids = manager.getAppWidgetIds(component)
+            val ids = manager.getAppWidgetIds(ComponentName(context, NostalgicWidgetProvider::class.java))
             if (ids.isNotEmpty()) updateWidgets(context, manager, ids)
         }
 
+        // Open-Meteo weather codes mapped to the closest TSF-style weather artwork.
         private fun weatherIcon(code: Int, isDay: Boolean): Int = when {
-            code == 0 && isDay -> R.drawable.widget_weather_sun
-            code == 0 && !isDay -> R.drawable.widget_weather_moon
-            code in 1..2 && isDay -> R.drawable.widget_weather_sun
-            code in 1..2 && !isDay -> R.drawable.widget_weather_moon
-            code == 3 || code == 45 || code == 48 -> if (isDay) R.drawable.widget_weather_cloud else R.drawable.widget_weather_moon
-            code in 51..67 || code in 80..82 -> if (isDay) R.drawable.widget_weather_sun2 else R.drawable.widget_weather_rain
-            code in 71..77 || code in 85..86 -> if (isDay) R.drawable.widget_weather_sun9 else R.drawable.widget_weather_snow
-            code in 95..99 -> if (isDay) R.drawable.widget_weather_sun5 else R.drawable.widget_weather_storm
+            code == 0 -> if (isDay) R.drawable.widget_weather_sun else R.drawable.widget_weather_moon
+            code in 1..2 -> if (isDay) R.drawable.widget_weather_sun else R.drawable.widget_weather_moon
+            code == 3 || code == 45 || code == 48 -> R.drawable.widget_weather_cloud
+            code in 51..67 || code in 80..82 -> R.drawable.widget_weather_rain
+            code in 71..77 || code in 85..86 -> R.drawable.widget_weather_snow
+            code in 95..99 -> R.drawable.widget_weather_storm
             else -> if (isDay) R.drawable.widget_weather_cloud else R.drawable.widget_weather_moon
         }
 
@@ -62,6 +56,7 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
             val code = prefs.getInt("widget_weather_code", -1)
             val isDay = prefs.getBoolean("widget_is_day", false)
             val tilted = prefs.getBoolean("widget_tilted", false)
+
             ids.forEach { id ->
                 val views = RemoteViews(context.packageName, R.layout.nostalgic_widget)
                 views.setTextViewText(R.id.widget_city, if (country.isBlank()) city else "$city • $country")
@@ -69,12 +64,21 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
                 views.setImageViewResource(R.id.widget_weather_icon, weatherIcon(code, isDay))
                 views.setFloat(R.id.widget_root, "setRotationY", if (tilted) 9f else 0f)
                 views.setFloat(R.id.widget_root, "setRotationX", if (tilted) -3f else 0f)
-                val openApp = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                val tiltIntent = PendingIntent.getBroadcast(context, 10000 + id,
+
+                // The weather artwork is the sole location-selector hit target.
+                val locationIntent = Intent(context, MainActivity::class.java)
+                    .putExtra(EXTRA_SELECT_LOCATION, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                val openLocation = PendingIntent.getActivity(
+                    context, 20000 + id, locationIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                val tiltIntent = PendingIntent.getBroadcast(
+                    context, 10000 + id,
                     Intent(context, NostalgicWidgetProvider::class.java).setAction(ACTION_TILT),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                views.setOnClickPendingIntent(R.id.widget_weather_icon, openApp)
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                views.setOnClickPendingIntent(R.id.widget_weather_icon, openLocation)
                 views.setOnClickPendingIntent(R.id.widget_root, tiltIntent)
                 manager.updateAppWidget(id, views)
             }
