@@ -6,6 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -86,6 +88,15 @@ class MainActivity : Activity() {
             cityInput.setText(savedName)
             val savedCity = CityResult(savedName, savedCountry ?: "", savedLat, savedLon, "auto")
             loadWeather(savedCity)
+        }
+
+        if (intent.getBooleanExtra(NostalgicWidgetProvider.EXTRA_SELECT_LOCATION, false)) {
+            cityInput.requestFocus()
+            cityInput.post {
+                (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                    .showSoftInput(cityInput, InputMethodManager.SHOW_IMPLICIT)
+            }
+            status.text = "Busca y selecciona una ubicación"
         }
     }
 
