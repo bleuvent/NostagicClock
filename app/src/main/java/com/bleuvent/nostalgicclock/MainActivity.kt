@@ -93,35 +93,42 @@ class MainActivity : Activity() {
             return
         }
         progress.visibility = View.VISIBLE
-        status.text = "Buscando ciudad…"
+        status.text = "Buscando ciudades…"
         executor.execute {
             try {
                 val matches = WeatherService.searchCity(query)
-                val city = matches.firstOrNull()
-                    ?: throw IllegalArgumentException("No encontramos esa ciudad.")
-                preferences.edit()
-                    .putString("city_name", city.name)
-                    .putString("city_country", city.country)
-                    .putString("city_lat", city.latitude.toString())
-                    .putString("city_lon", city.longitude.toString())
-                    .apply()
-                val weather = WeatherService.currentWeather(city)
                 runOnUiThread {
                     progress.visibility = View.GONE
-                    status.text = "${city.name}, ${city.country}"
-                    weatherDetails.text = weatherSummary(weather)
+                    if (matches.isEmpty()) {
+                        status.text = "No encontramos esa ciudad."
+                    } else {
+                        val labels = matches.map { "${it.name}, ${it.country}" }.toTypedArray()
+                        AlertDialog.Builder(this)
+                            .setTitle("Selecciona una ubicación")
+                            .setItems(labels) { _, which -> loadWeather(matches[which]) }
+                            .setNegativeButton("Cancelar", null)
+                            .show()
+                    }
                 }
             } catch (error: Exception) {
                 runOnUiThread {
                     progress.visibility = View.GONE
-                    status.text = error.message ?: "No fue posible consultar el clima."
+                    status.text = error.message ?: "No fue posible buscar la ciudad."
                 }
             }
         }
     }
 
     private fun loadWeather(city: CityResult) {
+        preferences.edit()
+            .putString("city_name", city.name)
+            .putString("city_country", city.country)
+            .putString("city_lat", city.latitude.toString())
+            .putString("city_lon", city.longitude.toString())
+            .apply()
+        cityInput.setText(city.name)
         progress.visibility = View.VISIBLE
+        status.text = "Actualizando condiciones…"
         executor.execute {
             try {
                 val weather = WeatherService.currentWeather(city)
@@ -129,11 +136,18 @@ class MainActivity : Activity() {
                     progress.visibility = View.GONE
                     status.text = "${city.name}, ${city.country}"
                     weatherDetails.text = weatherSummary(weather)
+                    preferences.edit()
+                        .putString("cached_summary", weatherSummary(weather))
+                        .putString("cached_at", System.currentTimeMillis().toString())
+                        .apply()
                 }
             } catch (error: Exception) {
                 runOnUiThread {
                     progress.visibility = View.GONE
-                    status.text = "No se pudo actualizar el clima. Comprueba tu conexión."
+                    status.text = "Sin conexión: mostrando último dato disponible."
+                    weatherDetails.text = preferences.getString(
+                        "cached_summary", "No hay datos meteorológicos guardados todavía."
+                    )
                 }
             }
         }
