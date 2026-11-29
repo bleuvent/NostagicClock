@@ -3,20 +3,34 @@ package com.bleuvent.nostalgicclock
 import android.app.Activity
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
+import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+    private val executor = Executors.newSingleThreadExecutor()
+    private lateinit var status: TextView
+    private lateinit var cityInput: EditText
+    private lateinit var progress: ProgressBar
+    private lateinit var weatherDetails: TextView
+    private val preferences by lazy { getSharedPreferences("nostalgic_clock", MODE_PRIVATE) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(28, 32, 28, 32)
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(24, 28, 24, 28)
             setBackgroundColor(0xFF090B10.toInt())
         }
         val clock = ClockFaceView(this).apply {
-            layoutParams = LinearLayout.LayoutParams(280, 280)
+            layoutParams = LinearLayout.LayoutParams(280, 280).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+            }
         }
         val title = TextView(this).apply {
             text = "NOSTALGIC CLOCK"
@@ -24,17 +38,116 @@ class MainActivity : Activity() {
             letterSpacing = 0.18f
             gravity = Gravity.CENTER
             setTextColor(0xFFE7D7BD.toInt())
-            setPadding(0, 28, 0, 8)
+            setPadding(0, 20, 0, 6)
         }
-        val subtitle = TextView(this).apply {
-            text = "Reconstruyendo el reloj meteorológico clásico de TSF"
+        status = TextView(this).apply {
+            text = "Reloj meteorológico inspirado en TSF"
             textSize = 13f
             gravity = Gravity.CENTER
-            setTextColor(0xFF9A9AA0.toInt())
+            setTextColor(0xFFB9AD9A.toInt())
+        }
+        cityInput = EditText(this).apply {
+            hint = "Buscar ciudad (ej. Santiago)"
+            setSingleLine(true)
+            setTextColor(0xFFE8DCC8.toInt())
+            setHintTextColor(0xFF77716A.toInt())
+            setPadding(14, 8, 14, 8)
+        }
+        val searchButton = Button(this).apply {
+            text = "BUSCAR CIUDAD Y CLIMA"
+            setOnClickListener { searchWeather(cityInput.text.toString().trim()) }
+        }
+        progress = ProgressBar(this).apply { visibility = View.GONE }
+        weatherDetails = TextView(this).apply {
+            text = "Elige una ciudad para consultar el tiempo actual."
+            textSize = 14f
+            gravity = Gravity.CENTER
+            setTextColor(0xFFE1C18B.toInt())
+            setPadding(0, 12, 0, 0)
         }
         root.addView(clock)
         root.addView(title)
-        root.addView(subtitle)
+        root.addView(status)
+        root.addView(cityInput, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = 22 })
+        root.addView(searchButton)
+        root.addView(progress)
+        root.addView(weatherDetails)
         setContentView(root)
+
+        val savedName = preferences.getString("city_name", null)
+        val savedCountry = preferences.getString("city_country", "")
+        val savedLat = preferences.getString("city_lat", null)?.toDoubleOrNull()
+        val savedLon = preferences.getString("city_lon", null)?.toDoubleOrNull()
+        if (savedName != null && savedLat != null && savedLon != null) {
+            cityInput.setText(savedName)
+            val savedCity = CityResult(savedName, savedCountry ?: "", savedLat, savedLon, "auto")
+            loadWeather(savedCity)
+        }
+    }
+
+    private fun searchWeather(query: String) {
+        if (query.isBlank()) {
+            status.text = "Escribe el nombre de una ciudad."
+            return
+        }
+        progress.visibility = View.VISIBLE
+        status.text = "Buscando ciudad…"
+        executor.execute {
+            try {
+                val matches = WeatherService.searchCity(query)
+                val city = matches.firstOrNull()
+                    ?: throw IllegalArgumentException("No encontramos esa ciudad.")
+                preferences.edit()
+                    .putString("city_name", city.name)
+                    .putString("city_country", city.country)
+                    .putString("city_lat", city.latitude.toString())
+                    .putString("city_lon", city.longitude.toString())
+                    .apply()
+                val weather = WeatherService.currentWeather(city)
+                runOnUiThread {
+                    progress.visibility = View.GONE
+                    status.text = "${city.name}, ${city.country}"
+                    weatherDetails.text = weatherSummary(weather)
+                }
+            } catch (error: Exception) {
+                runOnUiThread {
+                    progress.visibility = View.GONE
+                    status.text = error.message ?: "No fue posible consultar el clima."
+                }
+            }
+        }
+    }
+
+    private fun loadWeather(city: CityResult) {
+        progress.visibility = View.VISIBLE
+        executor.execute {
+            try {
+                val weather = WeatherService.currentWeather(city)
+                runOnUiThread {
+                    progress.visibility = View.GONE
+                    status.text = "${city.name}, ${city.country}"
+                    weatherDetails.text = weatherSummary(weather)
+                }
+            } catch (error: Exception) {
+                runOnUiThread {
+                    progress.visibility = View.GONE
+                    status.text = "No se pudo actualizar el clima. Comprueba tu conexión."
+                }
+            }
+        }
+    }
+
+    private fun weatherSummary(weather: CurrentWeather): String {
+        val condition = WeatherService.description(weather.weatherCode, weather.isDay)
+        return "${weather.temperature.toInt()}°  •  $condition\n" +
+            "Sensación ${weather.feelsLike.toInt()}°   |   Humedad ${weather.humidity}%\n" +
+            "Viento ${weather.windSpeed.toInt()} km/h"
+    }
+
+    override fun onDestroy() {
+        executor.shutdown()
+        super.onDestroy()
     }
 }
