@@ -9,6 +9,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
+        android:padding="12dp"
         android:background="@drawable/widget_clock_face">
         <TextView
             android:layout_width="wrap_content"
@@ -34,15 +35,26 @@
             android:format24Hour="EEE, d MMM"
             android:textColor="#B8A991"
             android:textSize="11sp"
-            android:letterSpacing="0.08"
-            />
+            android:letterSpacing="0.08" />
         <TextView
+            android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="7dp"
+            android:text="UBICACIÓN"
+            android:textColor="#B8A991"
+            android:textSize="9sp"
+            android:ellipsize="end"
+            android:maxLines="1" />
+        <TextView
+            android:id="@+id/widget_weather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
             android:text="WEATHER  •  --°"
             android:textColor="#D2B783"
             android:textSize="10sp"
-            android:letterSpacing="0.12" />
+            android:letterSpacing="0.08"
+            android:maxLines="1" />
     </LinearLayout>
 </FrameLayout>
