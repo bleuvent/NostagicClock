@@ -1,5 +1,6 @@
 package com.bleuvent.nostalgicclock
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
@@ -29,6 +30,13 @@ class NostalgicWidgetProvider : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.nostalgic_widget)
             views.setTextViewText(R.id.widget_city, if (country.isBlank()) city else "$city • $country")
             views.setTextViewText(R.id.widget_weather, "$symbol  $temperature°  •  $condition")
+            val openApp = PendingIntent.getActivity(
+                context,
+                id,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_root, openApp)
             manager.updateAppWidget(id, views)
         }
     }
