@@ -4,37 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="2dp"
-    android:clipChildren="false"
-    android:clipToPadding="false"
     android:background="@android:color/transparent">
 
     <ImageView
         android:id="@+id/widget_tsf_face"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="Esfera TSF"
+        android:contentDescription="Esfera del reloj"
         android:scaleType="fitCenter"
         android:src="@drawable/tsf_classic_face" />
-
-    <ProgressBar
-        android:id="@+id/widget_seconds_progress"
-        style="?android:attr/progressBarStyle"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="1dp"
-        android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/tsf_progress_spinner"
-        android:clickable="false"
-        android:focusable="false" />
-
-    <View android:id="@+id/tilt_top" android:layout_width="42dp" android:layout_height="26dp" android:layout_gravity="top|center_horizontal" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_bottom" android:layout_width="42dp" android:layout_height="26dp" android:layout_gravity="bottom|center_horizontal" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_left" android:layout_width="26dp" android:layout_height="42dp" android:layout_gravity="center_vertical|start" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_right" android:layout_width="26dp" android:layout_height="42dp" android:layout_gravity="center_vertical|end" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_top_left" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|start" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_top_right" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_bottom_left" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="bottom|start" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
-    <View android:id="@+id/tilt_bottom_right" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="bottom|end" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -97,9 +75,7 @@
                 android:textSize="11sp"
                 android:fontFamily="sans-serif"
                 android:ellipsize="end"
-                android:maxLines="1"
-                android:shadowColor="#CC000000"
-                android:shadowRadius="3" />
+                android:maxLines="1" />
             <TextClock
                 android:id="@+id/widget_year"
                 android:layout_width="wrap_content"
@@ -122,9 +98,7 @@
                 android:fontFamily="sans-serif"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.04"
-                android:shadowColor="#CC000000"
-                android:shadowRadius="4" />
+                android:letterSpacing="0.04" />
             <TextClock
                 android:id="@+id/widget_date"
                 android:layout_width="wrap_content"
@@ -134,9 +108,7 @@
                 android:format24Hour="EEE d 'de' MMMM"
                 android:textColor="#E2E5E6"
                 android:textSize="11sp"
-                android:fontFamily="sans-serif"
-                android:shadowColor="#CC000000"
-                android:shadowRadius="3" />
+                android:fontFamily="sans-serif" />
         </LinearLayout>
     </LinearLayout>
 
