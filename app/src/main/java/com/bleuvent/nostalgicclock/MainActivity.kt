@@ -2,6 +2,7 @@ package com.bleuvent.nostalgicclock
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -140,7 +141,11 @@ class MainActivity : Activity() {
                     preferences.edit()
                         .putString("cached_summary", weatherSummary(weather))
                         .putString("cached_at", System.currentTimeMillis().toString())
+                        .putString("widget_temperature", weather.temperature.toInt().toString())
+                        .putString("widget_condition", WeatherService.description(weather.weatherCode, weather.isDay))
+                        .putString("widget_symbol", if (weather.isDay) "☀" else "☾")
                         .apply()
+                    sendBroadcast(Intent(NostalgicWidgetProvider.ACTION_WEATHER_UPDATED))
                 }
             } catch (error: Exception) {
                 runOnUiThread {
