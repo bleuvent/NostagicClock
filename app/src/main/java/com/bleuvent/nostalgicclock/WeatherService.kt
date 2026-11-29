@@ -13,6 +13,8 @@ data class CurrentWeather(
     val windSpeed: Double,
     val weatherCode: Int,
     val isDay: Boolean,
+    val sunrise: String,
+    val sunset: String,
     val city: String
 )
 
@@ -52,9 +54,12 @@ object WeatherService {
         val json = getJson(
             "https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}" +
                 "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m" +
-                "&timezone=auto"
+                "&daily=sunrise,sunset&forecast_days=1&timezone=auto"
         )
         val current = json.getJSONObject("current")
+        val daily = json.optJSONObject("daily")
+        val sunrise = daily?.optJSONArray("sunrise")?.optString(0).orEmpty()
+        val sunset = daily?.optJSONArray("sunset")?.optString(0).orEmpty()
         return CurrentWeather(
             temperature = current.optDouble("temperature_2m"),
             feelsLike = current.optDouble("apparent_temperature"),
@@ -62,6 +67,8 @@ object WeatherService {
             windSpeed = current.optDouble("wind_speed_10m"),
             weatherCode = current.optInt("weather_code"),
             isDay = current.optInt("is_day") == 1,
+            sunrise = sunrise,
+            sunset = sunset,
             city = city.name
         )
     }
