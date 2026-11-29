@@ -13,12 +13,12 @@ import kotlin.math.min
 import kotlin.math.sin
 
 class ClockFaceView(context: Context) : View(context) {
+    init { setLayerType(LAYER_TYPE_SOFTWARE, null) }
     private val rim = Paint(Paint.ANTI_ALIAS_FLAG)
     private val face = Paint(Paint.ANTI_ALIAS_FLAG)
     private val detail = Paint(Paint.ANTI_ALIAS_FLAG)
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val hand = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
-    private val bounds = RectF()
     private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
     private val dateFormat = SimpleDateFormat("EEEE, d MMMM", Locale.getDefault())
 
@@ -38,7 +38,6 @@ class ClockFaceView(context: Context) : View(context) {
         rim.shader = android.graphics.LinearGradient(0f, 0f, d, d,
             intArrayOf(0xFFF0D8A8.toInt(), 0xFF66513A.toInt(), 0xFFD8B77D.toInt(), 0xFF39302A.toInt()),
             null, android.graphics.Shader.TileMode.CLAMP)
-        setLayerType(LAYER_TYPE_SOFTWARE, null)
         canvas.drawCircle(r, r, r, rim)
         rim.clearShadowLayer()
         rim.shader = null
@@ -99,5 +98,6 @@ class ClockFaceView(context: Context) : View(context) {
         canvas.drawText("TSF  •  NOSTALGIC", r, r*1.82f, text)
 
         canvas.restore()
+        postInvalidateDelayed(1000L)
     }
 }
