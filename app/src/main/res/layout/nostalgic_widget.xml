@@ -2,10 +2,47 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="4dp"
-    android:background="@android:color/transparent">
-    <com.bleuvent.nostalgicclock.ClockFaceView
-        android:id="@+id/widget_clock_face"
+    android:padding="5dp"
+    android:background="@drawable/widget_clock_frame">
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/widget_clock_face">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NOSTALGIC"
+            android:textColor="#C5A879"
+            android:textSize="10sp"
+            android:letterSpacing="0.22"
+            android:fontFamily="sans-serif-medium" />
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="#F0E3CD"
+            android:textSize="42sp"
+            android:fontFamily="serif"
+            android:includeFontPadding="false" />
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEE, d MMM"
+            android:format24Hour="EEE, d MMM"
+            android:textColor="#B8A991"
+            android:textSize="11sp"
+            android:letterSpacing="0.08"
+            android:timeZone=""/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="WEATHER  •  --°"
+            android:textColor="#D2B783"
+            android:textSize="10sp"
+            android:letterSpacing="0.12" />
+    </LinearLayout>
 </FrameLayout>
