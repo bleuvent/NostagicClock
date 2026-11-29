@@ -31,7 +31,6 @@ class ClockFaceView(context: Context) : View(context) {
         canvas.save()
         canvas.translate(cx - r, cy - r)
         val d = r * 2f
-        bounds.set(0f, 0f, d, d)
 
         rim.style = Paint.Style.FILL
         rim.setShadowLayer(r * .035f, 0f, r * .045f, 0xB0000000.toInt())
