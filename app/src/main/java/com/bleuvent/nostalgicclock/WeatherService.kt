@@ -79,7 +79,6 @@ object WeatherService {
         71, 73, 75, 77 -> "Nieve"
         80, 81, 82 -> "Chubascos"
         85, 86 -> "Chubascos de nieve"
-        ಿಹ -> "Tormenta"
         95, 96, 99 -> "Tormenta eléctrica"
         else -> "Condición meteorológica"
     }
