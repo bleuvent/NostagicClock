@@ -3,67 +3,81 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="5dp"
-    android:background="@drawable/widget_clock_frame">
+    android:padding="2dp"
+    android:background="@android:color/transparent">
+    <ImageView
+        android:id="@+id/widget_tsf_face"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:contentDescription="Esfera clásica original TSF"
+        android:scaleType="fitCenter"
+        android:src="@drawable/tsf_classic_face" />
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
         android:gravity="center"
-        android:padding="10dp"
-        android:background="@drawable/widget_clock_face">
+        android:orientation="vertical"
+        android:padding="22dp">
         <ImageView
             android:id="@+id/widget_weather_icon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginBottom="1dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="12dp"
             android:contentDescription="Condición meteorológica"
             android:scaleType="fitCenter"
-            android:src="@drawable/widget_weather_moon" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NOSTALGIC"
-            android:textColor="#C5A879"
-            android:textSize="10sp"
-            android:letterSpacing="0.22"
-            android:fontFamily="sans-serif-medium" />
-        <TextClock
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:format12Hour="h:mm"
-            android:format24Hour="HH:mm"
-            android:textColor="#F0E3CD"
-            android:textSize="42sp"
-            android:fontFamily="serif"
-            android:includeFontPadding="false" />
-        <TextClock
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:format12Hour="EEE, d MMM"
-            android:format24Hour="EEE, d MMM"
-            android:textColor="#B8A991"
-            android:textSize="11sp"
-            android:letterSpacing="0.08" />
-        <TextView
-            android:id="@+id/widget_city"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
-            android:text="UBICACIÓN"
-            android:textColor="#B8A991"
-            android:textSize="9sp"
-            android:ellipsize="end"
-            android:maxLines="1" />
+            android:src="@drawable/widget_weather_sun" />
         <TextView
             android:id="@+id/widget_weather"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="WEATHER  •  --°"
-            android:textColor="#D2B783"
-            android:textSize="10sp"
-            android:letterSpacing="0.08"
+            android:layout_marginTop="1dp"
+            android:text="--°  •  Clima"
+            android:textColor="#F4EBDD"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:shadowColor="#99000000"
+            android:shadowRadius="3"
+            android:gravity="center"
             android:maxLines="1" />
+        <TextClock
+            android:id="@+id/widget_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:fontFamily="sans-serif-light"
+            android:includeFontPadding="false"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="4" />
+        <TextClock
+            android:id="@+id/widget_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:format12Hour="EEE, d MMM"
+            android:format24Hour="EEE, d MMM"
+            android:textColor="#D8DDE0"
+            android:textSize="10sp"
+            android:letterSpacing="0.05"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3" />
+        <TextView
+            android:id="@+id/widget_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="UBICACIÓN"
+            android:textColor="#FFFFFF"
+            android:textSize="9sp"
+            android:fontFamily="sans-serif-medium"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:gravity="center"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3" />
     </LinearLayout>
 </FrameLayout>
