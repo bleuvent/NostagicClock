@@ -145,7 +145,7 @@ class MainActivity : Activity() {
                         .putString("widget_condition", WeatherService.description(weather.weatherCode, weather.isDay))
                         .putString("widget_symbol", weatherSymbol(weather.weatherCode, weather.isDay))
                         .apply()
-                    sendBroadcast(Intent(NostalgicWidgetProvider.ACTION_WEATHER_UPDATED))
+                    NostalgicWidgetProvider.refresh(this@MainActivity)
                 }
             } catch (error: Exception) {
                 runOnUiThread {
